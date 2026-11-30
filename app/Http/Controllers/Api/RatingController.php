@@ -40,6 +40,9 @@ class RatingController extends Controller
             'course_id' => 'required',
             'score' => 'required',
         ]);
+        if ($request->score < 1 || $request->score > 5) {
+            return response()->json(['message' => 'score must be between 1 and 5'], 422);
+        }
         $rate = Rating::create([...$request->all(),'user_id'=>auth()->id()]);
         return response()->json($rate);
     }
