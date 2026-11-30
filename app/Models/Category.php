@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Category extends Model
 {
@@ -16,5 +17,10 @@ class Category extends Model
     public function courses():HasMany
     {
         return $this->hasMany(Course::class,'category_id','id');
+    }
+
+    public function latestCourse():HasOne
+    {
+        return $this->hasOne(Course::class,'category_id','id')->latestOfMany();
     }
 }
