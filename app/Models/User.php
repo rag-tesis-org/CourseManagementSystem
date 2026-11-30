@@ -52,6 +52,10 @@ class User extends Authenticatable
             'role' => UserRole::class,
         ];
     }
+    public function isTeacher(): bool
+    {
+        return $this->role === UserRole::Teacher;
+    }
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class,'teacher_id','id');
