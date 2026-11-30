@@ -18,6 +18,7 @@ class EnrollmentResource extends JsonResource
             'user_id'     => $this->user_id,
             'course_id'   => $this->course_id,
             'enrolled_at' => $this->enrolled_at,
+            'is_enrolled' => $this->enrolled_at !== null,
         ];
     }
 }
